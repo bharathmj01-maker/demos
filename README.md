@@ -9,4 +9,4 @@ Brand per prospect with link params, e.g. `/invoice/?name=Mehta%20Sweets&color=7
 
 ## GetLab credit badge
 
-Every page loads `getlab.js`, which adds a small "Built by GetLab" pill (bottom-right, hidden when printing) linking to the GetLab Instagram. Change the handle and colour at the top of `getlab.js`. Add `&gl=0` to any demo link to hide it.
+Every page loads `getlab.js`, which adds a small "Built by GetLab" pill (bottom-right, hidden when printing) linking to the GetLab Instagram. Handle is @getlab.in, colour #E6012C; change them at the top of `getlab.js`. Add `&gl=0` to any demo link to hide it.
