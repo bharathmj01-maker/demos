@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client & Ops Portal</title>
+<!-- Tailwind: every class this page uses is pre-built in the style block below, so it works offline.
+     The CDN script adds any NEW Tailwind classes you type while editing (needs internet). -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem}.mb-1,.my-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-2{margin-left:.5rem}.ml-auto{margin-left:auto}.mr-auto{margin-right:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.max-w-\[1240px\]{max-width:1240px}.max-w-\[640px\]{max-width:640px}.max-w-\[760px\]{max-width:760px}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.whitespace-nowrap{white-space:nowrap}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.p-1{padding:.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-sm{font-size:.875rem;line-height:1.25rem}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.underline{text-decoration-line:underline}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-\[1fr_1fr_auto\]{grid-template-columns:1fr 1fr auto}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact operations software a small business owner trusts on day one.
+   IDEA: a job board on the shop wall, cards moving left to right as work gets done.
+   PICTURE: the live board itself, four columns, under a slim KPI strip.
+   COLOUR and TYPE: white and near-black, one brand colour from CONFIG, one accent; Hanken Grotesk.
+   LAYOUT: top bar, view tabs, KPI strip, board/table; client form in one calm column. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#121212);--panel:light-dark(#ffffff,#1c1c1b);--ink:light-dark(#151515,#ececea);--mute:light-dark(#5f5f5a,#a3a39e);--line:light-dark(#e3e3df,#2e2e2c);--soft:light-dark(#efefec,#252524);--brand:#0f766e;--brand-ink:#fff;--accent:#f59e0b;--bad:light-dark(#b42318,#ff8a7a);--ok:light-dark(#067647,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.mute{color:var(--mute)}
+.line{border-color:var(--line)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn-brand{background:var(--brand);color:var(--brand-ink);border-color:transparent}.btn-brand:hover{filter:brightness(1.08);background:var(--brand)}
+.btn-bad{color:var(--bad)}
+.btn-sm{min-height:34px;padding:0 10px;font-size:14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.f{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.tab{min-height:44px;padding:0 14px;border-radius:10px;font-weight:600;color:var(--mute);background:none;border:0;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.p-urgent{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.p-high{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.kpi{padding:14px 16px}
+.kpi b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi.bad b{color:var(--bad)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:980px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:160px;transition:outline-color .15s}
+.col.drop{outline:2px dashed var(--brand);outline-offset:-2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;cursor:grab;transition:transform .12s,box-shadow .12s}
+.card:hover{box-shadow:0 4px 14px rgb(0 0 0/.08)}
+.card.over{border-left:4px solid var(--bad)}
+@media(prefers-reduced-motion:reduce){.card,.col{transition:none}}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+.scroll{overflow-x:auto}
+dialog{border:0;padding:0;border-radius:16px;background:var(--panel);color:var(--ink);width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:transparent}
+.tl li{position:relative;padding-left:18px;margin-bottom:6px}
+.tl li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;letter-spacing:.02em;flex:none}
+code{overflow-wrap:anywhere;font-size:14px;background:var(--soft);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header class="border-b line" style="background:var(--panel)">
+  <div class="max-w-[1240px] mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+    <div class="flex items-center gap-3 mr-auto">
+      <div class="logo" id="logo">KP</div>
+      <div><div class="font-bold leading-tight" id="brandName">Portal</div><div class="text-sm mute" id="brandTag"></div></div>
+    </div>
+    <nav class="flex flex-wrap gap-1" role="tablist">
+      <button class="tab" role="tab" data-tab="ops">Ops board</button>
+      <button class="tab" role="tab" data-tab="request">New request</button>
+      <button class="tab" role="tab" data-tab="track">Track</button>
+      <button class="tab" role="tab" data-tab="settings">Settings</button>
+    </nav>
+    <span class="chip" id="srcChip" title="Where data is stored"><span class="dot" style="background:var(--ok)"></span><span>Local</span></span>
+  </div>
+</header>
+
+<main class="max-w-[1240px] mx-auto px-4 py-5">
+  <!-- OPS BOARD (internal) -->
+  <section id="v-ops" hidden>
+    <div class="flex flex-wrap items-end gap-3 mb-4">
+      <div class="mr-auto"><h1 class="text-3xl font-bold leading-tight" id="opsTitle">Today's jobs</h1><p class="mute text-sm" id="opsSub"></p></div>
+      <button class="btn" id="btnRefresh">Refresh</button>
+      <button class="btn btn-brand" id="btnNew">+ New job</button>
+    </div>
+    <div id="banner"></div>
+    <div class="grid gap-3 mb-5" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))" id="kpis"></div>
+    <div class="flex flex-wrap gap-2 items-center mb-3">
+      <input id="q" type="search" placeholder="Search client, ref, service…" style="max-width:340px">
+      <select id="fPri" style="max-width:170px"><option value="all">All priorities</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select>
+      <label class="chip" style="min-height:44px;padding:0 12px;cursor:pointer"><input type="checkbox" id="fOver" style="width:18px;min-height:18px"> Overdue only</label>
+      <div class="ml-auto flex gap-1 panel p-1" role="group" aria-label="View">
+        <button class="tab" id="vBoard" aria-selected="true">Board</button>
+        <button class="tab" id="vTable" aria-selected="false">Table</button>
+      </div>
+    </div>
+    <div id="boardWrap"></div>
+    <p class="text-sm mute mt-4" id="sampleNote">Sample jobs for demonstration. Drag cards between columns, or open one to edit.</p>
+  </section>
+
+  <!-- CLIENT REQUEST FORM -->
+  <section id="v-request" hidden>
+    <div class="max-w-[640px]">
+      <h1 class="text-3xl font-bold leading-tight mb-1">Place a request</h1>
+      <p class="mute mb-5" id="reqIntro">Tell us what you need. You'll get a reference number to track it.</p>
+      <form id="reqForm" class="panel p-5 grid gap-4" novalidate>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label class="f" for="r_name">Your name *</label><input id="r_name" name="client_name" required autocomplete="name"></div>
+          <div><label class="f" for="r_co">Company</label><input id="r_co" name="company" autocomplete="organization"></div>
+          <div><label class="f" for="r_phone">WhatsApp / phone *</label><input id="r_phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx"></div>
+          <div><label class="f" for="r_email">Email</label><input id="r_email" name="email" type="email" autocomplete="email"></div>
+          <div><label class="f" for="r_service">Service *</label><select id="r_service" name="service" required></select></div>
+          <div><label class="f" for="r_due">Needed by</label><input id="r_due" name="due_date" type="date"></div>
+        </div>
+        <div><label class="f" for="r_details">Details *</label><textarea id="r_details" name="details" required placeholder="Quantity, size, address, anything we should know"></textarea></div>
+        <div><span class="f">Priority</span><div class="seg" id="r_pri"></div></div>
+        <p class="text-sm" id="reqErr" style="color:var(--bad)" role="alert"></p>
+        <div><button class="btn btn-brand" type="submit" id="reqSubmit">Submit request</button></div>
+      </form>
+      <div id="reqDone" class="panel p-5 mt-4" hidden></div>
+    </div>
+  </section>
+
+  <!-- TRACK -->
+  <section id="v-track" hidden>
+    <div class="max-w-[640px]">
+      <h1 class="text-3xl font-bold leading-tight mb-1">Track your request</h1>
+      <p class="mute mb-5">Enter the reference number you received, for example <code id="trackEg">REQ-…</code>.</p>
+      <form id="trackForm" class="flex gap-2"><input id="trackRef" placeholder="REQ-XXXX" autocomplete="off" style="text-transform:uppercase"><button class="btn btn-brand">Track</button></form>
+      <div id="trackOut" class="mt-4"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="v-settings" hidden>
+    <div class="max-w-[760px]">
+      <h1 class="text-3xl font-bold leading-tight mb-1">Data source</h1>
+      <p class="mute mb-5">Same portal, three backends. Settings saved here override the CONFIG block in this browser only.</p>
+      <div class="panel p-5 grid gap-5">
+        <div class="seg" id="srcSeg">
+          <button class="btn" data-src="local">Local demo</button>
+          <button class="btn" data-src="sheets">Google Sheets</button>
+          <button class="btn" data-src="supabase">Supabase</button>
+        </div>
+        <div id="cfgSheets" class="grid gap-3">
+          <div><label class="f" for="s_url">Apps Script web app URL</label><input id="s_url" placeholder="https://script.google.com/macros/s/…/exec"></div>
+          <div class="grid gap-3 sm:grid-cols-2"><div><label class="f" for="s_sheet">Sheet (tab) name</label><input id="s_sheet"></div><div><label class="f" for="s_tok">Token (optional)</label><input id="s_tok" autocomplete="off"></div></div>
+        </div>
+        <div id="cfgSupa" class="grid gap-3">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div><label class="f" for="u_url">Project URL</label><input id="u_url" placeholder="https://xxxx.supabase.co"></div>
+            <div><label class="f" for="u_org">Organization ID (uuid)</label><input id="u_org"></div>
+          </div>
+          <div><label class="f" for="u_key">Anon / publishable key</label><input id="u_key" placeholder="eyJ… or sb_publishable_…"></div>
+          <div class="grid gap-3 sm:grid-cols-[1fr_1fr_auto] items-end">
+            <div><label class="f" for="u_email">Staff email</label><input id="u_email" type="email" autocomplete="username"></div>
+            <div><label class="f" for="u_pw">Password</label><input id="u_pw" type="password" autocomplete="current-password"></div>
+            <button class="btn" id="btnLogin">Sign in</button>
+          </div>
+          <p class="text-sm mute" id="authState"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-brand" id="btnSaveCfg">Save & connect</button>
+          <button class="btn" id="btnTest">Test connection</button>
+          <button class="btn" id="btnCopy">Copy jobs as JSON</button>
+          <button class="btn btn-bad" id="btnReset">Reset demo data</button>
+        </div>
+        <p class="text-sm" id="cfgMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast"></div>
+
+<script>
+/* ======================================================================
+   CONFIG: swap these for each prospect (about 30 seconds).
+   ====================================================================== */
+const CONFIG = {
+  brand: {
+    name: 'Kaveri Print & Packaging',   // prospect's company name
+    logoText: 'KP',                      // 1-3 letters in the logo badge
+    tagline: 'Orders & job tracking',
+    primary: '#0f766e',                  // brand colour (buttons, logo)
+    accent: '#f59e0b'                    // highlight colour
+  },
+  currency: 'INR',                       // 'INR' or 'USD'
+  niche: 'print',                        // 'print' | 'agency' | 'repairs' (sample data + service list)
+  services: null,                        // or your own list: ['Visiting cards', 'Flex banner', …]
+  supportWhatsApp: '',                   // e.g. '919800000000' to show a "message us" link on the client side
+  dataSource: 'local',                   // 'local' | 'sheets' | 'supabase'
+  SHEETS: {
+    APPS_SCRIPT_URL: '',                 // the /exec URL of the shared Apps Script web app
+    SHEET: 'Requests',                   // tab name; the script creates it and its columns on first save
+    TOKEN: ''                            // must match TOKEN in Code.gs if you set one there
+  },
+  SUPABASE: {
+    URL: '',                             // https://xxxx.supabase.co
+    ANON_KEY: '',                        // anon (legacy) or publishable key; never the service_role key
+    ORG_ID: '',                          // organizations.id for this client
+    TABLE: 'requests'
+  }
+};
+/* ====================================================================== */
+{
+const STATUSES = [
+  {k:'new', label:'New', color:'#6366f1'},
+  {k:'in_progress', label:'In progress', color:'#0ea5e9'},
+  {k:'ready', label:'Ready', color:'#f59e0b'},
+  {k:'completed', label:'Completed', color:'#16a34a'}
+];
+const PRI = ['urgent','high','normal','low'];
+const NICHES = {
+  print:{label:'job', services:['Visiting cards','Flex banner','Product labels','Corrugated boxes','Brochure design & print','Letterheads'],
+    details:['1,000 cards, matte finish, both sides','6x3 ft banner for shop launch, eyelets on corners','5,000 waterproof jar labels, 60mm round','300 boxes, 3-ply, logo on two sides','A4 tri-fold, 2,000 copies, 130 gsm','500 letterheads, 100 gsm, two colour']},
+  agency:{label:'task', services:['Social media post pack','Google Ads setup','Website update','Logo refresh','Reel edit','SEO audit'],
+    details:['12 posts for Diwali offers','Search campaign for 3 branches, ₹30k budget','Add new menu page and WhatsApp button','Simplify logo for app icon','3 reels from raw store footage','Audit of 40 pages, fix list in sheet']},
+  repairs:{label:'job', services:['AC service','AC gas refill','Washing machine repair','Refrigerator repair','RO water purifier service','Annual maintenance visit'],
+    details:['2 split ACs, cooling low','1.5 ton, gas leak suspected','Front load, drum not spinning','Double door, not cooling','Filter change and TDS check','Office AMC, 6 units, quarterly']}
+};
+const PEOPLE = [['Anjali Mehta','Mehta Sweets'],['Rohit Verma','Verma Traders'],['Sneha Kulkarni','Kulkarni Dental Clinic'],['Imran Shaikh','Shaikh Auto Parts'],['Priya Nair','Nair Ayurveda'],['Vikram Rao','Rao Logistics'],['Farah Khan','Bloom Florist'],['Arjun Desai','Desai Realty'],['Meera Iyer','Iyer Tuition Centre'],['Karan Malhotra','Urban Brew Café'],['Neha Joshi','Joshi Opticals'],['Sahil Gupta','Gupta Hardware'],['Divya Menon','Menon Boutique'],['Aditya Singh','Singh Fitness']];
+const STAFF = ['Ravi','Pooja','Suresh','Ayesha'];
+
+/* ---------- tiny helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const today = () => ymd(new Date());
+const parseYmd = s => { const [y,m,d] = String(s||'').slice(0,10).split('-').map(Number); return y ? new Date(y,m-1,d) : null; };
+const fmtDate = s => { const d = parseYmd(s); return d ? d.toLocaleDateString(undefined,{day:'numeric',month:'short'}) : '—'; };
+const fmtTime = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}); };
+const money = n => new Intl.NumberFormat(CONFIG.currency==='INR'?'en-IN':'en-US',{style:'currency',currency:CONFIG.currency,maximumFractionDigits:0}).format(Number(n)||0);
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(16).slice(2));
+const newRef = () => 'REQ-' + Math.random().toString(36).slice(2,7).toUpperCase().replace(/[O0I1]/g,'X');
+const stat = k => STATUSES.find(s => s.k === k) || STATUSES[0];
+const isOver = r => r.status !== 'completed' && r.due_date && r.due_date < today();
+const LS = {
+  get(k,f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch{ return f; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} },
+  del(k){ try{ localStorage.removeItem(k); }catch{} }
+};
+const toast = (msg, bad) => { const t = $('#toast'); t.innerHTML = `<div class="panel px-4 py-3 font-semibold shadow-lg" style="${bad?'color:var(--bad)':''}">${esc(msg)}</div>`; clearTimeout(toast.t); toast.t = setTimeout(()=>t.innerHTML='', 3200); };
+
+/* ---------- per-prospect branding from the link (no redeploy) ----------
+   ?name=Kaveri%20Print&color=0f766e&accent=f59e0b&cur=INR&niche=print&logo=KP&tag=..&wa=9198xxxxxxxx
+   Colours are hex with or without "#". Anything not given keeps the CONFIG value. */
+{
+  const q = new URLSearchParams(location.search), g = k => (q.get(k) || '').trim().slice(0, 120);
+  const hex = v => /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v) ? (v[0] === '#' ? v : '#' + v) : '';
+  const name = g('name') || g('brand');
+  if (name) { CONFIG.brand.name = name;
+    CONFIG.brand.logoText = name.split(/\s+/).filter(w => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('') || name[0]; }
+  if (g('logo')) CONFIG.brand.logoText = g('logo').slice(0, 3);
+  if (g('tag')) CONFIG.brand.tagline = g('tag');
+  if (hex(g('color'))) CONFIG.brand.primary = hex(g('color'));
+  if (hex(g('accent'))) CONFIG.brand.accent = hex(g('accent'));
+  const cur = g('cur').toUpperCase(); if (['INR', 'USD'].includes(cur)) CONFIG.currency = cur;
+  if (['print', 'agency', 'repairs'].includes(g('niche'))) CONFIG.niche = g('niche');
+  if (/^\d{8,15}$/.test(g('wa'))) CONFIG.supportWhatsApp = g('wa');
+}
+
+/* ---------- settings override (saved per browser) ---------- */
+const saved = LS.get('opsbox.cfg', null);
+if (saved) { CONFIG.dataSource = saved.dataSource || CONFIG.dataSource; Object.assign(CONFIG.SHEETS, saved.SHEETS||{}); Object.assign(CONFIG.SUPABASE, saved.SUPABASE||{}); }
+const niche = NICHES[CONFIG.niche] || NICHES.print;
+const SERVICES = CONFIG.services || niche.services;
+
+/* ---------- sample data ---------- */
+function sampleRows(){
+  const now = new Date(), rows = [];
+  const plan = [['new',0,'urgent'],['new',1,'normal'],['new',3,'high'],['new',5,'low'],['in_progress',-1,'high'],['in_progress',1,'urgent'],['in_progress',2,'normal'],['in_progress',4,'normal'],['ready',0,'normal'],['ready',-2,'high'],['ready',1,'low'],['completed',-1,'normal'],['completed',-3,'high'],['completed',-5,'normal']];
+  plan.forEach(([s,due,p],i) => {
+    const [n,co] = PEOPLE[i % PEOPLE.length], si = i % SERVICES.length;
+    const created = addDays(now, Math.min(due,0) - 2 - (i%3)); created.setHours(9+(i%8), (i*7)%60);
+    const hist = [{s:'new',t:created.toISOString()}];
+    const order = STATUSES.map(x=>x.k);
+    for (let j=1; j<=order.indexOf(s); j++){ const t = new Date(created); t.setHours(t.getHours()+j*20); hist.push({s:order[j],t:t.toISOString()}); }
+    rows.push({ id:uid(), ref:'REQ-'+(4821+i*37).toString(36).toUpperCase(), client_name:n, company:co, phone:'+91 98'+String(20000000+i*913457).slice(0,8),
+      email:n.split(' ')[0].toLowerCase()+'@example.com', service:SERVICES[si], details:(niche.details[si]||'See attached brief'), priority:p, status:s,
+      due_date:ymd(addDays(now,due)), amount:[2400,8500,15600,4200,32000,6750,11800,3900,22500,1800,9600,27400,5200,14300][i],
+      assignee: s==='new' && i%2 ? '' : STAFF[i%STAFF.length], notes:'', history:hist, created_at:created.toISOString(), updated_at:hist[hist.length-1].t });
+  });
+  return rows;
+}
+
+/* ---------- data adapters: same 5 methods each ---------- */
+const COLS = ['id','ref','client_name','company','phone','email','service','details','priority','status','due_date','amount','assignee','notes','history','created_at','updated_at'];
+const norm = r => {
+  const o = {}; COLS.forEach(k => o[k] = r[k] ?? '');
+  if (typeof o.history === 'string') { try{ o.history = JSON.parse(o.history || '[]'); }catch{ o.history = []; } }
+  if (!Array.isArray(o.history)) o.history = [];
+  o.amount = Number(o.amount) || 0;
+  o.due_date = o.due_date ? String(o.due_date).slice(0,10) : '';
+  o.priority = PRI.includes(o.priority) ? o.priority : 'normal';
+  o.status = STATUSES.some(s=>s.k===o.status) ? o.status : 'new';
+  return o;
+};
+
+const LocalAdapter = {
+  key: () => 'opsbox.rows.' + CONFIG.brand.name,
+  async list(){ let r = LS.get(this.key(), null); if (!r) { r = sampleRows(); LS.set(this.key(), r); } return r.map(norm); },
+  async create(rec){ const r = LS.get(this.key(), []); r.unshift(rec); LS.set(this.key(), r); return rec; },
+  async update(id, patch){ const r = LS.get(this.key(), []); const i = r.findIndex(x=>x.id===id); if (i>-1) { Object.assign(r[i], patch); LS.set(this.key(), r); } return r[i]; },
+  async remove(id){ LS.set(this.key(), LS.get(this.key(), []).filter(x=>x.id!==id)); },
+  async track(ref){ return (await this.list()).find(r => r.ref.toUpperCase() === ref) || null; }
+};
+
+/* Google Sheets via the shared Apps Script web app (Code.gs).
+   GET  {url}?sheet=Requests&token=..                                  -> {ok:true, data:[rows]}
+   POST {url}  plain-text body {sheet, action:'upsert'|'delete', data, token} -> {ok:true, data}
+   Upsert replaces the whole row, so updates always send the full record.
+   No Content-Type header: the browser sends text/plain and skips the CORS preflight. */
+const SheetsAdapter = {
+  url(){ if (!CONFIG.SHEETS.APPS_SCRIPT_URL) throw new Error('Add your Apps Script URL in Settings'); return CONFIG.SHEETS.APPS_SCRIPT_URL; },
+  async call(action, data){
+    const res = await fetch(this.url(), {method:'POST', body:JSON.stringify({sheet:CONFIG.SHEETS.SHEET, action, data, token:CONFIG.SHEETS.TOKEN || ''})});
+    const j = await res.json(); if (!j || j.ok === false) throw new Error((j && j.error) || 'Apps Script error'); return j.data;
+  },
+  async list(){
+    const u = new URL(this.url()); u.searchParams.set('sheet', CONFIG.SHEETS.SHEET); if (CONFIG.SHEETS.TOKEN) u.searchParams.set('token', CONFIG.SHEETS.TOKEN);
+    const j = await (await fetch(u)).json(); if (!j || j.ok === false) throw new Error((j && j.error) || 'Apps Script error');
+    return (j.data || []).filter(r => r && r.id).map(norm).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)));
+  },
+  async create(rec){ return this.call('upsert', rec); },
+  async update(id, patch){ const full = S.rows.find(x => x.id === id) || {id}; return this.call('upsert', {...full, ...patch}); },
+  async remove(id){ return this.call('delete', {id}); },
+  async track(ref){ return (await this.list()).find(r => String(r.ref).toUpperCase() === ref) || null; }
+};
+
+/* Supabase via its REST API (no SDK needed). RLS decides what each caller can do. */
+const SupabaseAdapter = {
+  base(){ const s = CONFIG.SUPABASE; if (!s.URL || !s.ANON_KEY || !s.ORG_ID) throw new Error('Add Supabase URL, key and organization ID in Settings'); return s.URL.replace(/\/$/,''); },
+  h(extra){ const h = {apikey:CONFIG.SUPABASE.ANON_KEY, 'Content-Type':'application/json', ...extra}; const ss = session(); if (ss) h.Authorization = 'Bearer ' + ss.access_token; return h; },
+  async req(path, opt={}){
+    const res = await fetch(this.base() + path, {...opt, headers:this.h(opt.headers)});
+    if (res.status === 401) { LS.del('opsbox.session'); throw new Error('Session expired. Sign in again in Settings'); }
+    if (!res.ok) { let m = res.statusText; try{ const j = await res.json(); m = j.message || j.msg || j.error_description || m; }catch{} throw new Error(m); }
+    return res.status === 204 ? null : res.json().catch(()=>null);
+  },
+  strip(rec){ const o = {...rec}; delete o.created_at; delete o.updated_at; if (o.due_date === '') o.due_date = null; return o; },
+  async list(){ const T = CONFIG.SUPABASE.TABLE, O = encodeURIComponent(CONFIG.SUPABASE.ORG_ID); return ((await this.req(`/rest/v1/${T}?select=*&org_id=eq.${O}&order=created_at.desc`)) || []).map(norm); },
+  async create(rec){ await this.req(`/rest/v1/${CONFIG.SUPABASE.TABLE}`, {method:'POST', headers:{Prefer:'return=minimal'}, body:JSON.stringify({...this.strip(rec), org_id:CONFIG.SUPABASE.ORG_ID})}); return rec; },
+  async update(id, patch){ await this.req(`/rest/v1/${CONFIG.SUPABASE.TABLE}?id=eq.${encodeURIComponent(id)}`, {method:'PATCH', headers:{Prefer:'return=minimal'}, body:JSON.stringify(this.strip(patch))}); },
+  async remove(id){ await this.req(`/rest/v1/${CONFIG.SUPABASE.TABLE}?id=eq.${encodeURIComponent(id)}`, {method:'DELETE'}); },
+  async track(ref){ const r = await this.req('/rest/v1/rpc/track_request', {method:'POST', body:JSON.stringify({p_org:CONFIG.SUPABASE.ORG_ID, p_ref:ref})}); const row = Array.isArray(r) ? r[0] : r; return row ? norm(row) : null; },
+  async signIn(email, password){
+    const res = await fetch(this.base() + '/auth/v1/token?grant_type=password', {method:'POST', headers:{apikey:CONFIG.SUPABASE.ANON_KEY,'Content-Type':'application/json'}, body:JSON.stringify({email,password})});
+    const j = await res.json(); if (!res.ok) throw new Error(j.error_description || j.msg || 'Sign-in failed');
+    LS.set('opsbox.session', {access_token:j.access_token, email:j.user && j.user.email, exp:Date.now() + (j.expires_in||3600)*1000}); return j;
+  }
+};
+const session = () => { const s = LS.get('opsbox.session', null); return s && s.exp > Date.now() ? s : null; };
+const store = () => ({local:LocalAdapter, sheets:SheetsAdapter, supabase:SupabaseAdapter})[CONFIG.dataSource] || LocalAdapter;
+
+/* ---------- state ---------- */
+const S = { rows:[], view:LS.get('opsbox.view','board'), q:'', pri:'all', over:false, sort:{k:'due_date',dir:1}, loading:false, err:'' };
+
+async function load(){
+  S.loading = true; S.err = ''; renderOps();
+  try { S.rows = await store().list(); }
+  catch(e){ S.err = e.message || String(e); S.rows = []; }
+  S.loading = false; renderOps();
+}
+
+async function save(id, patch){
+  const r = S.rows.find(x=>x.id===id); if (!r) return;
+  const before = {...r}; patch.updated_at = new Date().toISOString();
+  Object.assign(r, patch); renderOps();
+  try { await store().update(id, patch); }
+  catch(e){ Object.assign(r, before); renderOps(); toast('Not saved: ' + e.message, true); }
+}
+function setStatus(id, s){
+  const r = S.rows.find(x=>x.id===id); if (!r || r.status === s) return;
+  save(id, {status:s, history:[...(r.history||[]), {s, t:new Date().toISOString()}]});
+  toast(`${r.ref} moved to ${stat(s).label}`);
+}
+
+/* ---------- render: ops ---------- */
+function visible(){
+  const q = S.q.trim().toLowerCase();
+  return S.rows.filter(r => (S.pri==='all' || r.priority===S.pri) && (!S.over || isOver(r)) &&
+    (!q || [r.ref,r.client_name,r.company,r.service,r.details,r.assignee,r.phone].join(' ').toLowerCase().includes(q)));
+}
+function renderKPIs(){
+  const R = S.rows, open = R.filter(r=>r.status!=='completed'), wk = ymd(addDays(new Date(),-7));
+  const done7 = R.filter(r => r.status==='completed' && String(r.updated_at).slice(0,10) >= wk);
+  const k = [
+    ['Open '+niche.label+'s', open.length, `${R.filter(r=>r.status==='new').length} new`],
+    ['In progress', R.filter(r=>r.status==='in_progress').length, `${R.filter(r=>r.status==='in_progress' && !r.assignee).length} unassigned`],
+    ['Ready', R.filter(r=>r.status==='ready').length, 'awaiting pickup or delivery'],
+    ['Overdue', open.filter(isOver).length, `${open.filter(r=>r.due_date===today()).length} due today`, open.some(isOver)],
+    ['Done, last 7 days', done7.length, money(done7.reduce((a,r)=>a+r.amount,0)) + ' billed'],
+    ['Open pipeline', money(open.reduce((a,r)=>a+r.amount,0)), `${open.length} ${niche.label}s`]
+  ];
+  $('#kpis').innerHTML = k.map(([l,v,sub,bad]) => `<div class="panel kpi ${bad?'bad':''}"><div class="text-sm mute">${esc(l)}</div><b>${esc(v)}</b><div class="text-sm mute">${esc(sub)}</div></div>`).join('');
+}
+const priChip = p => p==='normal' ? '' : `<span class="chip p-${esc(p)}">${esc(p[0].toUpperCase()+p.slice(1))}</span>`;
+function cardHTML(r){
+  const i = STATUSES.findIndex(s=>s.k===r.status), over = isOver(r);
+  return `<article class="card ${over?'over':''}" draggable="true" data-id="${esc(r.id)}" tabindex="0" aria-label="${esc(r.ref+' '+r.client_name)}">
+    <div class="flex items-center gap-2 text-sm"><span class="font-semibold mute">${esc(r.ref)}</span>${priChip(r.priority)}<span class="ml-auto num" style="${over?'color:var(--bad);font-weight:600':''}">${over?'Overdue · ':''}${esc(fmtDate(r.due_date))}</span></div>
+    <div class="font-semibold mt-1 leading-snug">${esc(r.client_name)}${r.company?` <span class="mute font-normal">· ${esc(r.company)}</span>`:''}</div>
+    <div class="text-sm mt-1">${esc(r.service)}</div>
+    <div class="flex items-center gap-2 mt-2 text-sm"><span class="mute">${esc(r.assignee || 'Unassigned')}</span><span class="ml-auto num font-semibold">${r.amount?esc(money(r.amount)):''}</span></div>
+    <div class="flex gap-1 mt-2">
+      ${i>0?`<button class="btn btn-sm" data-move="${esc(STATUSES[i-1].k)}" aria-label="Move back to ${esc(STATUSES[i-1].label)}">←</button>`:''}
+      ${i<3?`<button class="btn btn-sm ml-auto" data-move="${esc(STATUSES[i+1].k)}">${esc(STATUSES[i+1].label)} →</button>`:''}
+    </div></article>`;
+}
+function renderOps(){
+  $('#opsSub').textContent = `${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})} · ${S.rows.length} ${niche.label}s on record`;
+  let b = '';
+  if (S.err) b = `<div class="panel p-4 mb-4" style="border-color:var(--bad)"><b style="color:var(--bad)">Couldn't load from ${esc(srcLabel())}.</b> <span>${esc(S.err)}</span> <button class="btn btn-sm ml-2" data-go="settings">Open settings</button></div>`;
+  else if (CONFIG.dataSource==='supabase' && !session()) b = `<div class="panel p-4 mb-4">Staff sign-in needed to see jobs. Client requests still come in. <button class="btn btn-sm ml-2" data-go="settings">Sign in</button></div>`;
+  $('#banner').innerHTML = b;
+  $('#sampleNote').hidden = CONFIG.dataSource !== 'local';
+  renderKPIs();
+  $('#vBoard').setAttribute('aria-selected', S.view==='board'); $('#vTable').setAttribute('aria-selected', S.view==='table');
+  const rows = visible(), w = $('#boardWrap');
+  if (S.loading && !S.rows.length) { w.innerHTML = `<div class="panel p-8 mute text-center">Loading from ${esc(srcLabel())}…</div>`; return; }
+  if (S.view === 'board') {
+    w.innerHTML = `<div class="board">${STATUSES.map(s => { const list = rows.filter(r=>r.status===s.k);
+      return `<section class="col" data-col="${s.k}"><h2 class="flex items-center gap-2 font-semibold px-1"><span class="dot" style="background:${s.color}"></span>${esc(s.label)}<span class="ml-auto mute text-sm">${list.length}</span></h2>
+      ${list.map(cardHTML).join('') || `<p class="text-sm mute px-1 py-6 text-center">Nothing here</p>`}</section>`; }).join('')}</div>`;
+  } else {
+    const k = S.sort.k, d = S.sort.dir;
+    rows.sort((a,b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * d);
+    const H = [['ref','Ref'],['client_name','Client'],['service','Service'],['status','Status'],['priority','Priority'],['due_date','Due'],['assignee','Owner'],['amount','Amount']];
+    w.innerHTML = rows.length ? `<div class="panel scroll"><table><thead><tr>${H.map(([key,l]) => `<th data-sort="${key}" class="${key==='amount'?'num':''}">${l}${k===key?(d>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>
+      ${rows.map(r => `<tr data-id="${esc(r.id)}" style="cursor:pointer"><td class="font-semibold whitespace-nowrap">${esc(r.ref)}</td><td>${esc(r.client_name)}<div class="text-sm mute">${esc(r.company)}</div></td><td>${esc(r.service)}</td>
+      <td><select data-status="${esc(r.id)}" style="min-width:140px">${STATUSES.map(s=>`<option value="${s.k}" ${s.k===r.status?'selected':''}>${s.label}</option>`).join('')}</select></td>
+      <td>${priChip(r.priority) || '<span class="mute text-sm">Normal</span>'}</td><td class="whitespace-nowrap" style="${isOver(r)?'color:var(--bad);font-weight:600':''}">${esc(fmtDate(r.due_date))}</td><td>${esc(r.assignee||'—')}</td><td class="num">${esc(money(r.amount))}</td></tr>`).join('')}
+      </tbody></table></div>` : `<div class="panel p-8 mute text-center">No ${niche.label}s match these filters.</div>`;
+  }
+}
+
+/* ---------- detail / edit dialog ---------- */
+function openJob(id){
+  const isNew = !id, r = isNew ? norm({id:uid(), ref:newRef(), status:'new', priority:'normal', service:SERVICES[0], due_date:ymd(addDays(new Date(),2))}) : S.rows.find(x=>x.id===id);
+  if (!r) return;
+  const wa = String(r.phone).replace(/\D/g,'');
+  const waText = encodeURIComponent(`Hi ${r.client_name.split(' ')[0]}, update from ${CONFIG.brand.name}: your request ${r.ref} (${r.service}) is now "${stat(r.status).label}".`);
+  $('#dlgBody').innerHTML = `<form method="dialog" id="jobForm" class="p-5 grid gap-4">
+    <div class="flex items-start gap-3"><div class="mr-auto"><div class="text-sm mute">${esc(r.ref)}${isNew?' · new':''}</div><h2 class="text-2xl font-bold leading-tight">${isNew?'New '+esc(niche.label):esc(r.client_name)}</h2></div><button class="btn btn-sm" value="cancel" aria-label="Close">✕</button></div>
+    <div><span class="f">Status</span><div class="seg" id="jStatus">${STATUSES.map(s=>`<button type="button" class="btn btn-sm" data-s="${s.k}" aria-pressed="${s.k===r.status}">${s.label}</button>`).join('')}</div></div>
+    <div class="grid gap-3 sm:grid-cols-2">
+      ${[['client_name','Client name'],['company','Company'],['phone','Phone'],['email','Email']].map(([k,l])=>`<div><label class="f" for="j_${k}">${l}</label><input id="j_${k}" name="${k}" value="${esc(r[k])}"></div>`).join('')}
+      <div><label class="f" for="j_service">Service</label><select id="j_service" name="service">${[...new Set([...SERVICES, r.service].filter(Boolean))].map(s=>`<option ${s===r.service?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label class="f" for="j_priority">Priority</label><select id="j_priority" name="priority">${PRI.map(p=>`<option value="${p}" ${p===r.priority?'selected':''}>${p[0].toUpperCase()+p.slice(1)}</option>`).join('')}</select></div>
+      <div><label class="f" for="j_due">Due date</label><input id="j_due" name="due_date" type="date" value="${esc(r.due_date)}"></div>
+      <div><label class="f" for="j_amount">Amount (${esc(CONFIG.currency)})</label><input id="j_amount" name="amount" type="number" min="0" step="1" inputmode="decimal" value="${esc(r.amount||'')}"></div>
+      <div><label class="f" for="j_assignee">Owner</label><input id="j_assignee" name="assignee" list="staffList" value="${esc(r.assignee)}"><datalist id="staffList">${STAFF.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
+    </div>
+    <div><label class="f" for="j_details">Details</label><textarea id="j_details" name="details">${esc(r.details)}</textarea></div>
+    <div><label class="f" for="j_notes">Internal notes</label><textarea id="j_notes" name="notes" style="min-height:64px" placeholder="Only your team sees this">${esc(r.notes)}</textarea></div>
+    ${r.history.length?`<div><span class="f">History</span><ul class="tl text-sm">${r.history.map(h=>`<li><b>${esc(stat(h.s).label)}</b> <span class="mute">${esc(fmtTime(h.t))}</span></li>`).join('')}</ul></div>`:''}
+    <div class="flex flex-wrap gap-2 items-center border-t line pt-4">
+      <button type="button" class="btn btn-brand" id="jSave">${isNew?'Create':'Save changes'}</button>
+      ${!isNew && wa.length>=10?`<a class="btn" href="https://wa.me/${esc(wa)}?text=${waText}" target="_blank" rel="noopener">WhatsApp update</a>`:''}
+      ${!isNew?`<button type="button" class="btn btn-bad ml-auto" id="jDel">Delete</button>`:''}
+    </div></form>`;
+  let status = r.status;
+  $('#jStatus').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; status = b.dataset.s; $('#jStatus').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); };
+  $('#jSave').onclick = async () => {
+    const fd = Object.fromEntries(new FormData($('#jobForm')));
+    if (!fd.client_name.trim()) { $('#j_client_name').focus(); return toast('Client name is needed', true); }
+    const patch = {...fd, amount:Number(fd.amount)||0};
+    if (status !== r.status || isNew) patch.history = [...r.history, {s:status, t:new Date().toISOString()}];
+    patch.status = status;
+    if (isNew) {
+      const rec = norm({...r, ...patch, created_at:new Date().toISOString(), updated_at:new Date().toISOString()});
+      S.rows.unshift(rec); renderOps(); $('#dlg').close();
+      try { await store().create(rec); toast(`${rec.ref} created`); } catch(e){ S.rows = S.rows.filter(x=>x!==rec); renderOps(); toast('Not saved: '+e.message, true); }
+    } else { $('#dlg').close(); await save(r.id, patch); toast('Saved'); }
+  };
+  const del = $('#jDel');
+  if (del) del.onclick = async () => {
+    if (del.dataset.armed !== '1') { del.dataset.armed = '1'; del.textContent = 'Tap again to delete'; return; }
+    $('#dlg').close(); const keep = S.rows; S.rows = S.rows.filter(x=>x.id!==r.id); renderOps();
+    try { await store().remove(r.id); toast(`${r.ref} deleted`); } catch(e){ S.rows = keep; renderOps(); toast('Not deleted: '+e.message, true); }
+  };
+  $('#dlg').showModal();
+}
+
+/* ---------- client request form ---------- */
+let reqPri = 'normal';
+function renderReqForm(){
+  $('#r_service').innerHTML = SERVICES.map(s=>`<option>${esc(s)}</option>`).join('');
+  $('#r_pri').innerHTML = [['normal','Standard'],['high','Soon'],['urgent','Urgent']].map(([k,l])=>`<button type="button" class="btn btn-sm" data-p="${k}" aria-pressed="${k===reqPri}">${l}</button>`).join('');
+  $('#r_due').min = today();
+}
+async function submitReq(e){
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData($('#reqForm')));
+  const miss = ['client_name','phone','details'].filter(k => !String(fd[k]||'').trim());
+  if (miss.length) { $('#reqErr').textContent = 'Please fill in your name, phone and details.'; $('#r_'+({client_name:'name',phone:'phone',details:'details'})[miss[0]]).focus(); return; }
+  $('#reqErr').textContent = ''; $('#reqSubmit').disabled = true;
+  const now = new Date().toISOString();
+  const rec = norm({...fd, id:uid(), ref:newRef(), status:'new', priority:reqPri, amount:0, assignee:'', notes:'', history:[{s:'new',t:now}], created_at:now, updated_at:now});
+  try {
+    await store().create(rec);
+    if (CONFIG.dataSource === 'local' || session()) S.rows.unshift(rec);
+    renderOps();
+    $('#reqForm').reset(); reqPri = 'normal'; renderReqForm();
+    const wa = CONFIG.supportWhatsApp ? `<p class="mt-2 text-sm">Questions? <a class="underline" href="https://wa.me/${esc(CONFIG.supportWhatsApp)}" target="_blank" rel="noopener">WhatsApp us</a> (+${esc(CONFIG.supportWhatsApp)}).</p>` : '';
+    $('#reqDone').innerHTML = `<div class="text-sm mute">Request received</div><div class="text-3xl font-bold my-1" style="color:var(--brand)">${esc(rec.ref)}</div><p>Keep this number to track your ${esc(niche.label)}. We'll confirm on WhatsApp shortly.</p>
+      <div class="flex flex-wrap gap-2 mt-3"><button class="btn btn-sm" id="cpRef">Copy reference</button><button class="btn btn-sm" data-go="track" data-ref="${esc(rec.ref)}">Track it</button></div>${wa}`;
+    $('#reqDone').hidden = false; $('#reqDone').scrollIntoView({behavior:'smooth', block:'nearest'});
+    $('#cpRef').onclick = async () => { try{ await navigator.clipboard.writeText(rec.ref); toast('Copied'); }catch{ toast('Copy blocked here, select the number instead', true); } };
+  } catch(err){ $('#reqErr').textContent = "Couldn't send: " + err.message; }
+  $('#reqSubmit').disabled = false;
+}
+
+/* ---------- tracking ---------- */
+async function track(ref){
+  ref = ref.trim().toUpperCase(); const out = $('#trackOut'); if (!ref) return;
+  out.innerHTML = `<div class="panel p-5 mute">Looking up ${esc(ref)}…</div>`;
+  try {
+    const r = await store().track(ref);
+    if (!r) { out.innerHTML = `<div class="panel p-5">No request found for <b>${esc(ref)}</b>. Check the number and try again.</div>`; return; }
+    const i = STATUSES.findIndex(s=>s.k===r.status);
+    out.innerHTML = `<div class="panel p-5"><div class="text-sm mute">${esc(r.ref)} · ${esc(r.service)}</div><div class="text-2xl font-bold mt-1">${esc(stat(r.status).label)}</div>
+      ${r.due_date?`<p class="mute">Expected by ${esc(fmtDate(r.due_date))}</p>`:''}
+      <ol class="grid grid-cols-4 gap-2 mt-4">${STATUSES.map((s,j)=>`<li><div style="height:6px;border-radius:3px;background:${j<=i?'var(--brand)':'var(--line)'}"></div><div class="text-sm mt-1 ${j<=i?'font-semibold':'mute'}">${s.label}</div></li>`).join('')}</ol>
+      ${r.history.length?`<ul class="tl text-sm mt-4">${r.history.map(h=>`<li>${esc(stat(h.s).label)} <span class="mute">${esc(fmtTime(h.t))}</span></li>`).join('')}</ul>`:''}</div>`;
+  } catch(e){ out.innerHTML = `<div class="panel p-5" style="color:var(--bad)">Couldn't check right now: ${esc(e.message)}</div>`; }
+}
+
+/* ---------- settings ---------- */
+const srcLabel = () => ({local:'Local demo', sheets:'Google Sheets', supabase:'Supabase'})[CONFIG.dataSource];
+let pendingSrc = CONFIG.dataSource;
+function renderSettings(){
+  $('#srcSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.src===pendingSrc));
+  $('#cfgSheets').hidden = pendingSrc !== 'sheets'; $('#cfgSupa').hidden = pendingSrc !== 'supabase';
+  $('#s_url').value = CONFIG.SHEETS.APPS_SCRIPT_URL; $('#s_sheet').value = CONFIG.SHEETS.SHEET; $('#s_tok').value = CONFIG.SHEETS.TOKEN || '';
+  $('#u_url').value = CONFIG.SUPABASE.URL; $('#u_key').value = CONFIG.SUPABASE.ANON_KEY; $('#u_org').value = CONFIG.SUPABASE.ORG_ID;
+  const ss = session(); $('#authState').textContent = ss ? `Signed in as ${ss.email}. Session lasts about an hour.` : 'Not signed in. Clients can still submit and track requests.';
+  const c = $('#srcChip'); c.querySelector('span:last-child').textContent = srcLabel();
+}
+function readSettings(){
+  CONFIG.dataSource = pendingSrc;
+  CONFIG.SHEETS.APPS_SCRIPT_URL = $('#s_url').value.trim(); CONFIG.SHEETS.SHEET = $('#s_sheet').value.trim() || 'Requests'; CONFIG.SHEETS.TOKEN = $('#s_tok').value.trim();
+  CONFIG.SUPABASE.URL = $('#u_url').value.trim(); CONFIG.SUPABASE.ANON_KEY = $('#u_key').value.trim(); CONFIG.SUPABASE.ORG_ID = $('#u_org').value.trim();
+  LS.set('opsbox.cfg', {dataSource:CONFIG.dataSource, SHEETS:{APPS_SCRIPT_URL:CONFIG.SHEETS.APPS_SCRIPT_URL, SHEET:CONFIG.SHEETS.SHEET, TOKEN:CONFIG.SHEETS.TOKEN}, SUPABASE:{URL:CONFIG.SUPABASE.URL, ANON_KEY:CONFIG.SUPABASE.ANON_KEY, ORG_ID:CONFIG.SUPABASE.ORG_ID}});
+}
+const msg = (t, bad) => { $('#cfgMsg').textContent = t; $('#cfgMsg').style.color = bad ? 'var(--bad)' : 'var(--ok)'; };
+
+/* ---------- navigation ---------- */
+function go(tab){
+  ['ops','request','track','settings'].forEach(t => $('#v-'+t).hidden = t !== tab);
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  if (tab === 'settings') { pendingSrc = CONFIG.dataSource; renderSettings(); }
+  try{ history.replaceState(null, '', '#' + tab); }catch{}
+}
+
+/* ---------- wire up ---------- */
+function applyBrand(){
+  const b = CONFIG.brand, root = document.documentElement.style;
+  root.setProperty('--brand', b.primary); root.setProperty('--accent', b.accent);
+  const hx = b.primary.replace('#',''), n = parseInt(hx.length===3 ? hx.split('').map(c=>c+c).join('') : hx, 16);
+  const lum = (0.299*(n>>16&255) + 0.587*(n>>8&255) + 0.114*(n&255)) / 255;
+  root.setProperty('--brand-ink', lum > 0.62 ? '#111' : '#fff');
+  $('#logo').textContent = b.logoText; $('#brandName').textContent = b.name; $('#brandTag').textContent = b.tagline;
+  document.title = b.name + ' · Portal';
+  $('#reqIntro').textContent = `Tell ${b.name} what you need. You'll get a reference number to track it.`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if (t) return go(t.dataset.tab);
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); if (g.dataset.ref) { $('#trackRef').value = g.dataset.ref; track(g.dataset.ref); } return; }
+  const mv = e.target.closest('[data-move]'); if (mv) { e.stopPropagation(); return setStatus(mv.closest('[data-id]').dataset.id, mv.dataset.move); }
+  if (e.target.closest('select,a,input')) return;
+  const th = e.target.closest('th[data-sort]'); if (th) { const k = th.dataset.sort; S.sort = {k, dir: S.sort.k===k ? -S.sort.dir : 1}; return renderOps(); }
+  const c = e.target.closest('#boardWrap [data-id]'); if (c) return openJob(c.dataset.id);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.card')) openJob(e.target.dataset.id); });
+document.addEventListener('change', e => { const s = e.target.closest('[data-status]'); if (s) setStatus(s.dataset.status, s.value); });
+// drag and drop between columns
+let dragId = null;
+document.addEventListener('dragstart', e => { const c = e.target.closest('.card'); if (c) { dragId = c.dataset.id; e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', dragId); }catch{} } });
+document.addEventListener('dragover', e => { const col = e.target.closest('.col'); if (col && dragId) { e.preventDefault(); document.querySelectorAll('.col.drop').forEach(x=>x!==col&&x.classList.remove('drop')); col.classList.add('drop'); } });
+document.addEventListener('dragleave', e => { const col = e.target.closest('.col'); if (col && !col.contains(e.relatedTarget)) col.classList.remove('drop'); });
+document.addEventListener('drop', e => { const col = e.target.closest('.col'); if (col && dragId) { e.preventDefault(); col.classList.remove('drop'); setStatus(dragId, col.dataset.col); } dragId = null; });
+document.addEventListener('dragend', () => { dragId = null; document.querySelectorAll('.col.drop').forEach(x=>x.classList.remove('drop')); });
+
+$('#q').oninput = e => { S.q = e.target.value; renderOps(); };
+$('#fPri').onchange = e => { S.pri = e.target.value; renderOps(); };
+$('#fOver').onchange = e => { S.over = e.target.checked; renderOps(); };
+$('#vBoard').onclick = () => { S.view = 'board'; LS.set('opsbox.view','board'); renderOps(); };
+$('#vTable').onclick = () => { S.view = 'table'; LS.set('opsbox.view','table'); renderOps(); };
+$('#btnNew').onclick = () => openJob(null);
+$('#btnRefresh').onclick = () => load().then(()=>toast('Refreshed'));
+$('#reqForm').onsubmit = submitReq;
+$('#r_pri').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { reqPri = b.dataset.p; renderReqForm(); } };
+$('#trackForm').onsubmit = e => { e.preventDefault(); track($('#trackRef').value); };
+$('#srcSeg').onclick = e => { const b = e.target.closest('[data-src]'); if (b) { pendingSrc = b.dataset.src; renderSettings(); } };
+$('#btnSaveCfg').onclick = async () => { readSettings(); renderSettings(); await load(); S.err ? msg(S.err, true) : msg(`Connected to ${srcLabel()}. ${S.rows.length} ${niche.label}s loaded.`); };
+$('#btnTest').onclick = async () => {
+  const keep = {...CONFIG, SHEETS:{...CONFIG.SHEETS}, SUPABASE:{...CONFIG.SUPABASE}};
+  CONFIG.dataSource = pendingSrc; CONFIG.SHEETS.APPS_SCRIPT_URL = $('#s_url').value.trim(); CONFIG.SHEETS.SHEET = $('#s_sheet').value.trim() || 'Requests'; CONFIG.SHEETS.TOKEN = $('#s_tok').value.trim(); CONFIG.SUPABASE.URL = $('#u_url').value.trim(); CONFIG.SUPABASE.ANON_KEY = $('#u_key').value.trim(); CONFIG.SUPABASE.ORG_ID = $('#u_org').value.trim();
+  msg('Testing…');
+  try { const n = (await store().list()).length; msg(`Works. ${n} rows visible${pendingSrc==='supabase' && !session() ? ' (sign in to see staff rows)' : ''}.`); }
+  catch(e){ msg('Failed: ' + e.message, true); }
+  Object.assign(CONFIG, {dataSource:keep.dataSource}); Object.assign(CONFIG.SHEETS, keep.SHEETS); Object.assign(CONFIG.SUPABASE, keep.SUPABASE);
+};
+$('#btnLogin').onclick = async () => {
+  CONFIG.SUPABASE.URL = $('#u_url').value.trim(); CONFIG.SUPABASE.ANON_KEY = $('#u_key').value.trim(); CONFIG.SUPABASE.ORG_ID = $('#u_org').value.trim();
+  try { await SupabaseAdapter.signIn($('#u_email').value.trim(), $('#u_pw').value); $('#u_pw').value = ''; msg('Signed in.'); renderSettings(); if (CONFIG.dataSource==='supabase') load(); }
+  catch(e){ msg(e.message, true); }
+};
+$('#btnCopy').onclick = async () => { try{ await navigator.clipboard.writeText(JSON.stringify(S.rows, null, 2)); msg(`Copied ${S.rows.length} jobs as JSON.`); }catch{ msg('Clipboard is blocked here.', true); } };
+$('#btnReset').onclick = async e => {
+  const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to reset'; return; }
+  b.dataset.armed = ''; b.textContent = 'Reset demo data';
+  LS.del(LocalAdapter.key()); if (CONFIG.dataSource === 'local') await load(); msg('Demo data reset.');
+};
+
+applyBrand(); renderReqForm(); renderSettings();
+$('#trackEg').textContent = 'REQ-' + (4821).toString(36).toUpperCase();
+const start = location.hash.slice(1);
+go(['ops','request','track','settings'].includes(start) ? start : 'ops');
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice &amp; Quote Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, money-tool. IDEA: a real GST tax invoice on a desk, editor beside it.
+   PICTURE: the live A4 invoice itself. COLOUR: steel panel, black ink, brand colour from CONFIG.
+   TYPE: Inter Tight headings + Inter body. LAYOUT: editor left, paper right, ledger band below. */
+:root{color-scheme:light;--brand:#0f172a;--accent:#e8251a;--panel:#d5dbe0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eef1f3;color:#0b0f14;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ht{font-family:"Inter Tight",Inter,sans-serif}
+.inp{width:100%;border:1px solid #c3cad1;border-radius:8px;padding:9px 11px;font-size:16px;background:#fff;color:#0b0f14;min-height:44px}
+.inp:focus,.btn:focus-visible,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.lbl{font-size:13px;font-weight:600;color:#3b4652;display:block;margin-bottom:4px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;border:1px solid transparent}
+.btn-p{background:var(--brand);color:#fff}.btn-p:hover{filter:brightness(1.12)}
+.btn-g{background:#fff;border-color:#c3cad1;color:#0b0f14}.btn-g:hover{background:#f4f6f8}
+.seg button{min-height:40px;padding:0 14px;font-weight:600;font-size:14px;border:1px solid #c3cad1;background:#fff;color:#0b0f14}
+.seg button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.paper{background:#fff;color:#111;box-shadow:0 1px 0 #c3cad1,0 18px 40px -18px rgba(11,15,20,.35);border-radius:4px}
+.paper table td,.paper table th{padding:7px 8px;font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.paid{background:#dcf5e3;color:#0d6b2d}.pending{background:#fff1d6;color:#8a5300}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b0f14;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:92vw}
+.toast.show{opacity:1}
+.scroll{overflow-x:auto}.hidden{display:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  #paperWrap{padding:0!important;position:static!important}
+  .paper{box-shadow:none;border-radius:0;width:100%!important}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="noprint" style="background:var(--brand)">
+  <div class="max-w-[1240px] mx-auto px-4 py-3 flex flex-wrap items-center gap-3 text-white">
+    <div id="logoBox" class="ht w-10 h-10 rounded-lg grid place-items-center font-bold text-lg" style="background:var(--accent)">A</div>
+    <div class="mr-auto">
+      <div id="hdrName" class="ht font-bold text-lg leading-tight">Company</div>
+      <div class="text-[13px] opacity-80">Invoice &amp; quotation studio · <span id="syncState">Local mode</span></div>
+    </div>
+    <div class="seg flex" role="group" aria-label="Document type">
+      <button id="tInv" class="on" type="button">Invoice</button><button id="tQuo" type="button">Quotation</button>
+    </div>
+  </div>
+</header>
+
+<div id="frameNote" class="noprint hidden max-w-[1240px] mx-auto px-4 pt-3 text-[13px] text-[#3b4652]">
+  Preview mode: printing and Google Sheets sync are blocked inside this preview window. Both work when the file is opened directly or hosted on GitHub Pages / Vercel.
+</div>
+
+<main class="max-w-[1240px] mx-auto px-4 py-5 grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+  <!-- EDITOR -->
+  <section class="noprint grid gap-4 content-start">
+    <div class="bg-white rounded-xl p-4 grid gap-3 sm:grid-cols-2 border border-[#d5dbe0]">
+      <h2 class="ht font-bold text-lg sm:col-span-2">Bill to</h2>
+      <div class="sm:col-span-2"><label class="lbl" for="cName">Client name</label><input id="cName" class="inp"></div>
+      <div class="sm:col-span-2"><label class="lbl" for="cAddr">Address</label><input id="cAddr" class="inp"></div>
+      <div><label class="lbl" for="cTax">Client GSTIN / Tax ID</label><input id="cTax" class="inp" placeholder="Optional"><div id="gstHint" class="text-[13px] mt-1 text-[#8a5300] hidden">This does not look like a valid 15-character GSTIN.</div></div>
+      <div><label class="lbl" for="cEmail">Client email</label><input id="cEmail" class="inp" type="email"></div>
+      <div><label class="lbl" for="dNo">Number</label><input id="dNo" class="inp"></div>
+      <div><label class="lbl" for="dDate">Date</label><input id="dDate" class="inp" type="date"></div>
+      <div><label class="lbl" for="dDue" id="dueLbl">Due date</label><input id="dDue" class="inp" type="date"></div>
+      <div><label class="lbl" for="dStatus">Status</label><select id="dStatus" class="inp"><option>Pending</option><option>Paid</option></select></div>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-[#d5dbe0]">
+      <div class="flex items-center justify-between mb-2"><h2 class="ht font-bold text-lg">Line items</h2><button id="addLine" class="btn btn-g" type="button">+ Add line</button></div>
+      <div id="lines" class="grid gap-3"></div>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 grid gap-3 sm:grid-cols-2 border border-[#d5dbe0]">
+      <h2 class="ht font-bold text-lg sm:col-span-2">Tax &amp; discount</h2>
+      <div><label class="lbl" for="cur">Currency</label><select id="cur" class="inp"><option value="INR">INR ₹ (India)</option><option value="USD">USD $ (Global)</option><option value="AED">AED (UAE)</option></select></div>
+      <div><label class="lbl" for="rate">Tax rate %</label>
+        <div class="flex gap-2"><select id="ratePreset" class="inp" aria-label="Tax preset"><option value="18">18%</option><option value="5">5%</option><option value="40">40%</option><option value="0">0% / Export</option><option value="c">Custom</option></select><input id="rate" class="inp w-24" type="number" min="0" step="0.01"></div></div>
+      <div id="supplyBox" class="sm:col-span-2"><label class="lbl">Place of supply</label>
+        <div class="seg flex" role="group"><button id="sIntra" type="button" class="on">Same state (CGST + SGST)</button><button id="sInter" type="button">Other state (IGST)</button></div></div>
+      <div><label class="lbl" for="disc">Discount</label><input id="disc" class="inp" type="number" min="0" step="0.01" value="0"></div>
+      <div><label class="lbl" for="discType">Discount type</label><select id="discType" class="inp"><option value="pct">% of subtotal</option><option value="flat">Flat amount</option></select></div>
+      <div class="sm:col-span-2"><label class="lbl" for="notes">Notes / terms</label><textarea id="notes" class="inp" rows="2"></textarea></div>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <button id="save" class="btn btn-p" type="button">Save to ledger</button>
+      <button id="print" class="btn btn-g" type="button">Print / Save PDF</button>
+      <button id="sync" class="btn btn-g" type="button">Sync to Google Sheets</button>
+      <button id="newDoc" class="btn btn-g" type="button">New</button>
+    </div>
+  </section>
+
+  <!-- LIVE PREVIEW -->
+  <section id="paperWrap" class="lg:sticky lg:top-4 self-start">
+    <article id="paper" class="paper p-6 sm:p-8"></article>
+  </section>
+</main>
+
+<!-- LEDGER -->
+<section class="noprint" style="background:var(--panel)">
+  <div class="max-w-[1240px] mx-auto px-4 py-8">
+    <div class="flex flex-wrap items-end gap-3 mb-4">
+      <h2 class="ht font-bold text-2xl mr-auto">Ledger</h2>
+      <button id="pull" class="btn btn-g" type="button">Load from Sheets</button>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-3 mb-4">
+      <div class="bg-white rounded-xl p-4"><div class="text-[13px] font-semibold text-[#3b4652]">Paid</div><div id="kPaid" class="ht text-3xl font-bold text-[#0d6b2d]">0</div></div>
+      <div class="bg-white rounded-xl p-4"><div class="text-[13px] font-semibold text-[#3b4652]">Pending</div><div id="kPend" class="ht text-3xl font-bold text-[#8a5300]">0</div></div>
+      <div class="bg-white rounded-xl p-4"><div class="text-[13px] font-semibold text-[#3b4652]">Open quotations</div><div id="kQuo" class="ht text-3xl font-bold">0</div></div>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-3"><input id="search" class="inp max-w-xs" placeholder="Search client or number"><div id="kNote" class="text-[13px] text-[#3b4652] self-center"></div></div>
+    <div class="scroll bg-white rounded-xl">
+      <table class="w-full text-[14px]">
+        <thead class="text-left text-[13px] text-[#3b4652]"><tr><th class="p-3">Number</th><th class="p-3">Client</th><th class="p-3">Date</th><th class="p-3 num">Total</th><th class="p-3">Status</th><th class="p-3"></th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* =====================================================================
+   CONFIG — edit this block to rebrand for a prospect in 30 seconds
+   ===================================================================== */
+const CONFIG = {
+  companyName: "Aarav Digital Solutions Pvt Ltd",
+  logoText: "AD",                         // 1–3 letters shown in the logo tile
+  tagline: "Web, apps & automation",
+  address: "4th Floor, Baner Business Bay, Pune, Maharashtra 411045",
+  taxIdLabel: "GSTIN",                    // "GSTIN", "TRN", "EIN", "VAT No."
+  taxId: "27ABCDE1234F1Z5",
+  stateName: "Maharashtra (27)",
+  email: "accounts@aaravdigital.in",
+  phone: "+91 98765 43210",
+  brandColor: "#0f172a",                  // header, buttons, invoice title
+  accentColor: "#e8251a",                 // logo tile, highlights
+  currency: "INR",                        // "INR" | "USD" | "AED"
+  defaultTaxRate: 18,                     // GST 18% (custom allowed in UI)
+  taxLabel: "GST",                        // label for non-INR currencies becomes "Tax"
+  upiId: "aaravdigital@okicici",          // shows a UPI pay QR on INR invoices; "" to hide
+  bankDetails: "HDFC Bank · A/C 50200012345678 · IFSC HDFC0001234",
+  invoicePrefix: "INV",
+  quotePrefix: "QT",
+  APPS_SCRIPT_URL: "",                    // paste your Google Apps Script /exec URL here
+  SHEET_NAME: "Invoices",                 // tab name the script writes to (auto-created)
+  API_TOKEN: ""                           // must match TOKEN in the Apps Script, or leave both ""
+};
+/* ===================================================================== */
+
+/* Per-prospect branding from the link, no redeploy needed:
+   ?name=Kaveri%20Foods&color=0f766e&accent=f59e0b&cur=INR&logo=KF&addr=..&email=..&phone=..&taxid=..&upi=..
+   Colours are hex with or without "#". Anything not given keeps the CONFIG value. */
+(() => {
+  const q = new URLSearchParams(location.search), g = k => (q.get(k) || "").trim().slice(0, 120);
+  const hex = v => /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v) ? (v[0] === "#" ? v : "#" + v) : "";
+  const name = g("name") || g("brand");
+  if (name) {
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 16) || "yourbusiness";
+    Object.assign(CONFIG, { companyName: name, tagline: "",
+      logoText: name.split(/\s+/).filter(w => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || name[0],
+      address: "Your business address, City, PIN", email: "accounts@" + slug + ".in", phone: "+91 90000 00000",
+      taxId: "27XXXXX0000X1Z5", upiId: slug + "@upi", bankDetails: "Your Bank · A/C XXXXXXXX1234 · IFSC XXXX0000000" });
+  }
+  const set = (k, v) => { if (v) CONFIG[k] = v; };
+  set("logoText", g("logo").slice(0, 3)); set("address", g("addr")); set("email", g("email")); set("phone", g("phone"));
+  set("taxId", g("taxid")); set("upiId", g("upi")); set("tagline", g("tag"));
+  set("brandColor", hex(g("color"))); set("accentColor", hex(g("accent")));
+  const cur = g("cur").toUpperCase(); if (["INR", "USD", "AED"].includes(cur)) {
+    CONFIG.currency = cur;
+    if (cur === "USD") Object.assign(CONFIG, { taxIdLabel: "EIN", taxId: name ? "XX-XXXXXXX" : CONFIG.taxId, upiId: "" });
+    if (cur === "AED") Object.assign(CONFIG, { taxIdLabel: "TRN", taxId: name ? "100XXXXXXXXXXX3" : CONFIG.taxId, upiId: "" });
+  }
+})();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = "invstudio_" + CONFIG.companyName.replace(/\W+/g, "").slice(0, 20);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(LS + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch {} }
+};
+const today = (add = 0) => { const d = new Date(); d.setDate(d.getDate() + add);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const fmtDate = s => { if (!s) return ""; const [y, m, d] = String(s).slice(0, 10).split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }); };
+const LOCALE = { INR: "en-IN", USD: "en-US", AED: "en-AE" };
+const money = (n, cur) => new Intl.NumberFormat(LOCALE[cur] || "en-US", { style: "currency", currency: cur }).format(+n || 0);
+const r2 = n => Math.round((+n + Number.EPSILON) * 100) / 100;
+const inIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
+
+// Brand
+document.documentElement.style.setProperty("--brand", CONFIG.brandColor);
+document.documentElement.style.setProperty("--accent", CONFIG.accentColor);
+$("logoBox").textContent = CONFIG.logoText; $("hdrName").textContent = CONFIG.companyName;
+document.title = CONFIG.companyName + " · Invoices";
+if (inIframe) $("frameNote").classList.remove("hidden");
+$("syncState").textContent = CONFIG.APPS_SCRIPT_URL ? "Google Sheets connected" : "Local mode (add APPS_SCRIPT_URL to sync)";
+
+// Amount in words (Indian lakh/crore for INR, international otherwise)
+const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS = "  twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+function w99(n) { return n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : ""); }
+function w999(n) { const h = Math.floor(n / 100), r = n % 100; return (h ? ONES[h] + " hundred" + (r ? " " : "") : "") + (r || !h ? w99(r) : ""); }
+function words(n, indian) {
+  n = Math.floor(n); if (n === 0) return "zero"; const out = [];
+  const units = indian ? [[1e7, "crore"], [1e5, "lakh"], [1e3, "thousand"]] : [[1e9, "billion"], [1e6, "million"], [1e3, "thousand"]];
+  for (const [v, name] of units) { if (n >= v) { const q = Math.floor(n / v); out.push((q > 999 ? words(q, indian) : w999(q)) + " " + name); n %= v; } }
+  if (n) out.push(w999(n)); return out.join(" ");
+}
+function amountWords(total, cur) {
+  const whole = Math.floor(total), paise = Math.round((total - whole) * 100);
+  const [maj, min] = { INR: ["Rupees", "paise"], USD: ["US Dollars", "cents"], AED: ["UAE Dirhams", "fils"] }[cur];
+  let s = maj + " " + words(whole, cur === "INR"); if (paise) s += " and " + words(paise, false) + " " + min;
+  return s.charAt(0).toUpperCase() + s.slice(1) + " only";
+}
+
+// State
+const SAMPLE_ITEMS = [
+  { desc: "Custom client portal (single-page app)", hsn: "998314", qty: 1, rate: 45000 },
+  { desc: "Google Sheets backend + Apps Script API setup", hsn: "998314", qty: 1, rate: 12000 },
+  { desc: "Monthly support & hosting management", hsn: "998316", qty: 3, rate: 3500 }
+];
+let doc;
+function nextNumber(type) {
+  const key = "seq_" + type, n = store.get(key, 0) + 1;
+  return `${type === "Quotation" ? CONFIG.quotePrefix : CONFIG.invoicePrefix}-${new Date().getFullYear()}-${String(n).padStart(3, "0")}`;
+}
+function blankDoc(type = "Invoice", sample = false) {
+  return { id: "d" + Date.now().toString(36), type, number: nextNumber(type), date: today(), due: today(type === "Quotation" ? 15 : 7),
+    status: "Pending", client: sample ? "Kaveri Foods Pvt Ltd" : "", clientAddr: sample ? "Plot 12, Hinjewadi Phase 2, Pune 411057" : "",
+    clientTax: sample ? "27AAACK1234M1Z2" : "", clientEmail: sample ? "finance@kaverifoods.example" : "",
+    currency: CONFIG.currency, rate: CONFIG.currency === "INR" ? CONFIG.defaultTaxRate : 0, intra: true,
+    disc: sample ? 5 : 0, discType: "pct", notes: "Payment due within 7 days. 50% advance received confirms the work start date.",
+    items: sample ? SAMPLE_ITEMS.map(x => ({ ...x })) : [{ desc: "", hsn: "", qty: 1, rate: 0 }] };
+}
+let ledger = store.get("ledger", null);
+if (!ledger) { // seed believable history so the ledger isn't empty in a demo
+  ledger = [
+    { id: "s1", type: "Invoice", number: "INV-2026-098", client: "Shree Ganesh Traders", date: today(-21), currency: "INR", total: 70800, status: "Paid" },
+    { id: "s2", type: "Invoice", number: "INV-2026-099", client: "Nimbus Clinics LLP", date: today(-9), currency: "INR", total: 41300, status: "Pending" },
+    { id: "s3", type: "Quotation", number: "QT-2026-041", client: "UrbanCrate Logistics", date: today(-3), currency: "INR", total: 129800, status: "Pending" }
+  ];
+  store.set("ledger", ledger);
+}
+doc = store.get("draft", null) || blankDoc("Invoice", true);
+
+function calc(d) {
+  const sub = r2(d.items.reduce((s, i) => s + (+i.qty || 0) * (+i.rate || 0), 0));
+  const disc = r2(d.discType === "pct" ? sub * (+d.disc || 0) / 100 : Math.min(+d.disc || 0, sub));
+  const taxable = r2(sub - disc), tax = r2(taxable * (+d.rate || 0) / 100);
+  return { sub, disc, taxable, tax, total: r2(taxable + tax) };
+}
+
+// Editor bindings
+const F = { cName: "client", cAddr: "clientAddr", cTax: "clientTax", cEmail: "clientEmail", dNo: "number", dDate: "date", dDue: "due", dStatus: "status", disc: "disc", discType: "discType", notes: "notes" };
+function fillForm() {
+  for (const [id, k] of Object.entries(F)) $(id).value = doc[k] ?? "";
+  $("cur").value = doc.currency; $("rate").value = doc.rate;
+  $("ratePreset").value = ["18", "5", "40", "0"].includes(String(doc.rate)) ? String(doc.rate) : "c";
+  $("tInv").classList.toggle("on", doc.type === "Invoice"); $("tQuo").classList.toggle("on", doc.type === "Quotation");
+  $("sIntra").classList.toggle("on", doc.intra); $("sInter").classList.toggle("on", !doc.intra);
+  $("dueLbl").textContent = doc.type === "Quotation" ? "Valid until" : "Due date";
+  renderLines(); render();
+}
+for (const [id, k] of Object.entries(F)) $(id).addEventListener("input", e => { doc[k] = e.target.value; render(); });
+$("cur").addEventListener("change", e => { doc.currency = e.target.value; if (doc.currency !== "INR" && doc.rate == 18) doc.rate = 0; fillForm(); });
+$("ratePreset").addEventListener("change", e => { if (e.target.value !== "c") doc.rate = +e.target.value; fillForm(); $("rate").focus(); });
+$("rate").addEventListener("input", e => { doc.rate = +e.target.value || 0; $("ratePreset").value = ["18","5","40","0"].includes(String(doc.rate)) ? String(doc.rate) : "c"; render(); });
+$("sIntra").onclick = () => { doc.intra = true; fillForm(); };
+$("sInter").onclick = () => { doc.intra = false; fillForm(); };
+function setType(t) { if (doc.type === t) return; doc.type = t; doc.number = nextNumber(t); doc.due = today(t === "Quotation" ? 15 : 7); fillForm(); }
+$("tInv").onclick = () => setType("Invoice"); $("tQuo").onclick = () => setType("Quotation");
+
+function renderLines() {
+  $("lines").innerHTML = doc.items.map((it, i) => `
+    <div class="grid gap-2 grid-cols-6 border-b border-[#eef1f3] pb-3" data-i="${i}">
+      <input class="inp col-span-6" data-k="desc" placeholder="Description" value="${esc(it.desc)}" aria-label="Description">
+      <input class="inp col-span-2" data-k="hsn" placeholder="HSN/SAC" value="${esc(it.hsn)}" aria-label="HSN or SAC code">
+      <input class="inp col-span-1" data-k="qty" type="number" min="0" step="any" value="${esc(it.qty)}" aria-label="Quantity">
+      <input class="inp col-span-2" data-k="rate" type="number" min="0" step="any" value="${esc(it.rate)}" aria-label="Rate">
+      <button class="btn btn-g col-span-1 px-0" data-del="${i}" type="button" aria-label="Remove line">✕</button>
+    </div>`).join("");
+}
+$("lines").addEventListener("input", e => { const row = e.target.closest("[data-i]"); if (!row) return;
+  const it = doc.items[+row.dataset.i], k = e.target.dataset.k; it[k] = (k === "qty" || k === "rate") ? e.target.value : e.target.value; render(); });
+$("lines").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (!b) return;
+  doc.items.splice(+b.dataset.del, 1); if (!doc.items.length) doc.items.push({ desc: "", hsn: "", qty: 1, rate: 0 }); renderLines(); render(); });
+$("addLine").onclick = () => { doc.items.push({ desc: "", hsn: "", qty: 1, rate: 0 }); renderLines(); render();
+  $("lines").lastElementChild.querySelector("input").focus(); };
+
+// Live invoice preview
+function render() {
+  const c = calc(doc), cur = doc.currency, isINR = cur === "INR", tl = isINR ? CONFIG.taxLabel : (cur === "AED" ? "VAT" : "Tax");
+  $("supplyBox").style.display = isINR ? "" : "none";
+  const bad = isINR && doc.clientTax && !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(doc.clientTax.trim().toUpperCase());
+  $("gstHint").classList.toggle("hidden", !bad);
+  const half = r2(c.tax / 2);
+  const taxRows = !doc.rate ? `<tr><td>${tl} (0%)</td><td class="num">${money(0, cur)}</td></tr>`
+    : isINR && doc.intra ? `<tr><td>CGST @ ${doc.rate / 2}%</td><td class="num">${money(half, cur)}</td></tr><tr><td>SGST @ ${doc.rate / 2}%</td><td class="num">${money(r2(c.tax - half), cur)}</td></tr>`
+    : `<tr><td>${isINR ? "IGST" : tl} @ ${doc.rate}%</td><td class="num">${money(c.tax, cur)}</td></tr>`;
+  const title = doc.type === "Quotation" ? "Quotation" : (isINR && doc.rate ? "Tax Invoice" : "Invoice");
+  const showUpi = isINR && CONFIG.upiId && doc.type === "Invoice" && c.total > 0;
+  $("paper").innerHTML = `
+    <div class="flex flex-wrap justify-between gap-4 pb-5 border-b-2" style="border-color:var(--brand)">
+      <div class="flex gap-3">
+        <div class="ht w-12 h-12 rounded-lg grid place-items-center text-white font-bold text-xl flex-none" style="background:var(--accent)">${esc(CONFIG.logoText)}</div>
+        <div><div class="ht font-bold text-lg leading-tight">${esc(CONFIG.companyName)}</div>
+          <div class="text-[12px] text-[#4b5563] leading-snug">${esc(CONFIG.address)}<br>${esc(CONFIG.email)} · ${esc(CONFIG.phone)}<br>
+          <b>${esc(CONFIG.taxIdLabel)}:</b> ${esc(CONFIG.taxId)}${isINR ? " · State: " + esc(CONFIG.stateName) : ""}</div></div>
+      </div>
+      <div class="text-right">
+        <div class="ht font-bold text-2xl" style="color:var(--brand)">${title}</div>
+        <div class="text-[13px]"># ${esc(doc.number)}</div>
+        <div class="mt-1"><span class="pill ${doc.status === "Paid" ? "paid" : "pending"}">${esc(doc.status)}</span></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 py-4 text-[13px]">
+      <div><div class="text-[12px] font-semibold text-[#6b7280]">Bill to</div>
+        <div class="font-semibold text-[14px]">${esc(doc.client) || '<span class="text-[#9ca3af]">Client name</span>'}</div>
+        <div class="text-[#374151]">${esc(doc.clientAddr)}</div>
+        ${doc.clientTax ? `<div><b>${isINR ? "GSTIN" : "Tax ID"}:</b> ${esc(doc.clientTax.toUpperCase())}</div>` : ""}
+        ${doc.clientEmail ? `<div class="text-[#374151]">${esc(doc.clientEmail)}</div>` : ""}</div>
+      <div class="text-right"><div><span class="text-[#6b7280]">Date:</span> ${fmtDate(doc.date)}</div>
+        <div><span class="text-[#6b7280]">${doc.type === "Quotation" ? "Valid until" : "Due"}:</span> ${fmtDate(doc.due)}</div>
+        ${isINR && doc.rate ? `<div><span class="text-[#6b7280]">Supply:</span> ${doc.intra ? "Intra-state" : "Inter-state"}</div>` : ""}</div>
+    </div>
+    <div class="scroll"><table class="w-full border-collapse">
+      <thead><tr class="text-white text-left" style="background:var(--brand)"><th>#</th><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+      <tbody>${doc.items.map((it, i) => `<tr class="border-b border-[#e5e7eb]"><td>${i + 1}</td><td>${esc(it.desc) || "—"}</td><td>${esc(it.hsn)}</td>
+        <td class="num">${esc(it.qty)}</td><td class="num">${money(it.rate, cur)}</td><td class="num">${money((+it.qty || 0) * (+it.rate || 0), cur)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <div class="flex flex-wrap justify-between gap-4 pt-4">
+      <div class="text-[12px] text-[#374151] max-w-[300px] grid gap-2 content-start">
+        <div><b>Amount in words:</b> ${amountWords(c.total, cur)}</div>
+        ${doc.type === "Invoice" ? `<div><b>Bank:</b> ${esc(CONFIG.bankDetails)}</div>` : ""}
+        ${doc.notes ? `<div><b>Notes:</b> ${esc(doc.notes)}</div>` : ""}
+        ${showUpi ? `<div class="flex items-center gap-3"><div id="upiQr" class="w-[92px] h-[92px] flex-none"></div><div><b>Scan to pay via UPI</b><br>${esc(CONFIG.upiId)}</div></div>` : ""}
+      </div>
+      <table class="min-w-[240px] text-[13px]"><tbody>
+        <tr><td>Subtotal</td><td class="num">${money(c.sub, cur)}</td></tr>
+        ${c.disc ? `<tr><td>Discount${doc.discType === "pct" ? " (" + esc(doc.disc) + "%)" : ""}</td><td class="num">− ${money(c.disc, cur)}</td></tr><tr><td>Taxable value</td><td class="num">${money(c.taxable, cur)}</td></tr>` : ""}
+        ${taxRows}
+        <tr class="text-white font-bold" style="background:var(--brand)"><td>Total</td><td class="num text-[15px]">${money(c.total, cur)}</td></tr>
+      </tbody></table>
+    </div>
+    <div class="text-[11px] text-[#6b7280] pt-6 text-center">${doc.type === "Quotation" ? "This is a quotation, not a demand for payment." : "This is a computer-generated invoice and does not require a signature."}</div>`;
+  if (showUpi && window.QRCode) {
+    const url = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.companyName)}&am=${c.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent(doc.number)}`;
+    try { new QRCode($("upiQr"), { text: url, width: 92, height: 92, correctLevel: QRCode.CorrectLevel.M }); } catch {}
+  }
+  store.set("draft", doc);
+}
+
+// Ledger
+function toRecord(d) { const c = calc(d);
+  return { id: d.id, type: d.type, number: d.number, client: d.client, clientTax: d.clientTax, clientEmail: d.clientEmail, date: d.date, due: d.due,
+    currency: d.currency, subtotal: c.sub, discount: c.disc, taxRate: d.rate, tax: c.tax, total: c.total, status: d.status,
+    items: JSON.stringify(d.items), doc: JSON.stringify(d), updatedAt: new Date().toISOString() }; }
+function renderLedger() {
+  const q = $("search").value.trim().toLowerCase(), cur = doc.currency;
+  const inv = ledger.filter(r => r.type === "Invoice" && r.currency === cur);
+  $("kPaid").textContent = money(inv.filter(r => r.status === "Paid").reduce((s, r) => s + +r.total, 0), cur);
+  $("kPend").textContent = money(inv.filter(r => r.status !== "Paid").reduce((s, r) => s + +r.total, 0), cur);
+  $("kQuo").textContent = ledger.filter(r => r.type === "Quotation" && r.status !== "Paid").length;
+  $("kNote").textContent = `Totals shown in ${cur}. Sample history is marked “sample” and can be deleted.`;
+  const rows = ledger.filter(r => !q || (r.client + " " + r.number).toLowerCase().includes(q)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $("ledger").innerHTML = rows.length ? rows.map(r => `<tr class="border-t border-[#eef1f3]">
+      <td class="p-3 font-semibold whitespace-nowrap">${esc(r.number)}${String(r.id).startsWith("s") ? ' <span class="text-[12px] font-normal text-[#6b7280]">sample</span>' : ""}<div class="text-[12px] font-normal text-[#6b7280]">${esc(r.type)}</div></td>
+      <td class="p-3">${esc(r.client)}</td><td class="p-3 whitespace-nowrap">${fmtDate(r.date)}</td>
+      <td class="p-3 num">${money(r.total, r.currency || "INR")}</td>
+      <td class="p-3"><button type="button" class="pill ${r.status === "Paid" ? "paid" : "pending"}" data-tog="${esc(r.id)}" title="Click to toggle">${esc(r.status)}</button></td>
+      <td class="p-3 whitespace-nowrap text-right">${r.doc ? `<button type="button" class="btn btn-g" data-open="${esc(r.id)}">Open</button>` : ""}
+        <button type="button" class="btn btn-g" data-rm="${esc(r.id)}" aria-label="Delete">✕</button></td></tr>`).join("")
+    : `<tr><td colspan="6" class="p-6 text-center text-[#6b7280]">No documents yet. Save one above.</td></tr>`;
+}
+$("search").addEventListener("input", renderLedger);
+$("ledger").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.tog) { const r = ledger.find(x => x.id === t.dataset.tog); r.status = r.status === "Paid" ? "Pending" : "Paid"; r.updatedAt = new Date().toISOString();
+    if (doc.id === r.id) { doc.status = r.status; fillForm(); } store.set("ledger", ledger); renderLedger(); if (CONFIG.APPS_SCRIPT_URL) api("upsert", r); }
+  if (t.dataset.open) { const r = ledger.find(x => x.id === t.dataset.open); try { doc = JSON.parse(r.doc); doc.status = r.status; fillForm(); scrollTo({ top: 0, behavior: "smooth" }); } catch { toast("Could not open this document."); } }
+  if (t.dataset.rm) { const id = t.dataset.rm; ledger = ledger.filter(x => x.id !== id); store.set("ledger", ledger); renderLedger();
+    toast("Removed from ledger."); if (CONFIG.APPS_SCRIPT_URL && !id.startsWith("s")) api("delete", { id }); }
+});
+function saveLocal() {
+  if (!doc.client.trim()) { toast("Add a client name first."); $("cName").focus(); return null; }
+  const rec = toRecord(doc), i = ledger.findIndex(r => r.id === rec.id);
+  if (i >= 0) ledger[i] = rec; else { ledger.push(rec); store.set("seq_" + doc.type, store.get("seq_" + doc.type, 0) + 1); }
+  store.set("ledger", ledger); renderLedger(); return rec;
+}
+$("save").onclick = async () => { const rec = saveLocal(); if (!rec) return; toast(`${doc.type} ${doc.number} saved.`); if (CONFIG.APPS_SCRIPT_URL) await api("upsert", rec, true); };
+$("sync").onclick = async () => {
+  if (!CONFIG.APPS_SCRIPT_URL) { toast("Paste your Apps Script /exec URL into CONFIG.APPS_SCRIPT_URL to enable sync."); return; }
+  const rec = saveLocal(); if (rec) await api("upsert", rec, true);
+};
+$("pull").onclick = async () => {
+  if (!CONFIG.APPS_SCRIPT_URL) { toast("Add CONFIG.APPS_SCRIPT_URL to load from Google Sheets."); return; }
+  try { toast("Loading from Google Sheets…");
+    const res = await fetch(`${CONFIG.APPS_SCRIPT_URL}?sheet=${encodeURIComponent(CONFIG.SHEET_NAME)}&token=${encodeURIComponent(CONFIG.API_TOKEN)}`);
+    const j = await res.json(); if (!j.ok) throw new Error(j.error);
+    const byId = new Map(ledger.map(r => [r.id, r]));
+    j.data.forEach(r => { r.id = String(r.id); r.date = String(r.date).slice(0, 10); byId.set(r.id, r); });
+    ledger = [...byId.values()]; store.set("ledger", ledger); renderLedger(); toast(`Loaded ${j.data.length} rows from Sheets.`);
+  } catch (err) { toast("Load failed: " + (inIframe ? "network blocked in preview" : err.message)); }
+};
+async function api(action, data, loud) {
+  try {
+    // text/plain body avoids a CORS preflight, which Apps Script cannot answer
+    const res = await fetch(CONFIG.APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ sheet: CONFIG.SHEET_NAME, action, data, token: CONFIG.API_TOKEN }) });
+    const j = await res.json(); if (!j.ok) throw new Error(j.error);
+    if (loud) toast("Synced to Google Sheets ✓"); return j;
+  } catch (err) { toast("Sheets sync failed: " + (inIframe ? "network blocked in preview" : err.message)); }
+}
+$("print").onclick = () => { if (inIframe) toast("Print is blocked in this preview. Open the file directly, then Print → Save as PDF."); try { window.print(); } catch {} };
+$("newDoc").onclick = () => { doc = blankDoc(doc.type); fillForm(); $("cName").focus(); };
+
+let tt; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 3200); }
+
+fillForm(); renderLedger();
+}
+</script>
+</body>
+</html>

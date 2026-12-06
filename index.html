@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo link builder</title>
+<style>
+  :root { --c: #0f766e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f6f7f9; color: #111827; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 24px; color: #4b5563; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  input[type=color] { height: 44px; padding: 4px; }
+  .out { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .out input { font-size: 13px; background: #f9fafb; }
+  button, a.btn { flex: none; padding: 10px 14px; border-radius: 8px; border: 0; background: var(--c); color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+  a.btn.ghost { background: #fff; color: var(--c); border: 1px solid var(--c); }
+  h2 { font-size: 16px; margin: 0; }
+  .hint { color: #6b7280; font-size: 13px; margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Demo link builder</h1>
+  <p class="sub">Type the prospect's name and pick their colour. Both demos open branded for them. Nothing is saved or sent anywhere.</p>
+
+  <div class="card">
+    <label for="name">Business name</label>
+    <input id="name" placeholder="e.g. Kaveri Print &amp; Packaging" autocomplete="off">
+    <div class="row">
+      <div><label for="color">Brand colour</label><input id="color" type="color" value="#0f766e"></div>
+      <div><label for="accent">Accent colour</label><input id="accent" type="color" value="#f59e0b"></div>
+    </div>
+    <div class="row">
+      <div><label for="cur">Currency</label>
+        <select id="cur"><option>INR</option><option>USD</option><option>AED</option></select></div>
+      <div><label for="niche">Portal sample data</label>
+        <select id="niche"><option value="print">Print shop</option><option value="agency">Agency / CA firm tasks</option><option value="repairs">Repair service</option></select></div>
+    </div>
+    <label for="wa">Their WhatsApp (optional, digits with country code)</label>
+    <input id="wa" inputmode="numeric" placeholder="9198XXXXXXXX">
+  </div>
+
+  <div class="card">
+    <h2>Invoice &amp; quote demo</h2>
+    <div class="out"><input id="invLink" readonly><button data-copy="invLink">Copy</button><a class="btn ghost" id="invOpen" target="_blank" rel="noopener">Open</a></div>
+  </div>
+  <div class="card">
+    <h2>Client &amp; ops portal demo</h2>
+    <div class="out"><input id="opsLink" readonly><button data-copy="opsLink">Copy</button><a class="btn ghost" id="opsOpen" target="_blank" rel="noopener">Open</a></div>
+    <p class="hint">The portal supports INR and USD. AED falls back to its default.</p>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const base = location.href.replace(/[?#].*$/, '').replace(/index\.html$/, '');
+function build() {
+  const p = new URLSearchParams();
+  const name = $('name').value.trim();
+  if (name) p.set('name', name);
+  p.set('color', $('color').value.slice(1));
+  p.set('accent', $('accent').value.slice(1));
+  p.set('cur', $('cur').value);
+  const inv = base + 'invoice/?' + p.toString();
+  p.set('niche', $('niche').value);
+  const wa = $('wa').value.replace(/\D/g, '');
+  if (wa) p.set('wa', wa);
+  const ops = base + 'portal/?' + p.toString();
+  $('invLink').value = inv; $('invOpen').href = inv;
+  $('opsLink').value = ops; $('opsOpen').href = ops;
+  document.documentElement.style.setProperty('--c', $('color').value);
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', build));
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const v = $(b.dataset.copy).value;
+  try { await navigator.clipboard.writeText(v); } catch { $(b.dataset.copy).select(); document.execCommand('copy'); }
+  b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500);
+}));
+build();
+</script>
+</body>
+</html>
