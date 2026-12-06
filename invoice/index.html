@@ -154,7 +154,7 @@ const CONFIG = {
   bankDetails: "HDFC Bank · A/C 50200012345678 · IFSC HDFC0001234",
   invoicePrefix: "INV",
   quotePrefix: "QT",
-  APPS_SCRIPT_URL: "",                    // paste your Google Apps Script /exec URL here
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxsMPxAsKgTz3NIFPxhI32Z8D7BoQ5udiNAnRLHSR8RQu0YxfZh1-CCmP6fvxSdV9_jDQ/exec",                    // paste your Google Apps Script /exec URL here
   SHEET_NAME: "Invoices",                 // tab name the script writes to (auto-created)
   API_TOKEN: ""                           // must match TOKEN in the Apps Script, or leave both ""
 };
@@ -178,6 +178,8 @@ const CONFIG = {
   set("logoText", g("logo").slice(0, 3)); set("address", g("addr")); set("email", g("email")); set("phone", g("phone"));
   set("taxId", g("taxid")); set("upiId", g("upi")); set("tagline", g("tag"));
   set("brandColor", hex(g("color"))); set("accentColor", hex(g("accent")));
+  // Prospect links stay in local mode so prospects never see each other's data. Add &live=1 to sync to Google Sheets.
+  if (q.get("live") !== "1") CONFIG.APPS_SCRIPT_URL = "";
   const cur = g("cur").toUpperCase(); if (["INR", "USD", "AED"].includes(cur)) {
     CONFIG.currency = cur;
     if (cur === "USD") Object.assign(CONFIG, { taxIdLabel: "EIN", taxId: name ? "XX-XXXXXXX" : CONFIG.taxId, upiId: "" });

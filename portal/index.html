@@ -200,7 +200,7 @@ const CONFIG = {
   supportWhatsApp: '',                   // e.g. '919800000000' to show a "message us" link on the client side
   dataSource: 'local',                   // 'local' | 'sheets' | 'supabase'
   SHEETS: {
-    APPS_SCRIPT_URL: '',                 // the /exec URL of the shared Apps Script web app
+    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxsMPxAsKgTz3NIFPxhI32Z8D7BoQ5udiNAnRLHSR8RQu0YxfZh1-CCmP6fvxSdV9_jDQ/exec',                 // the /exec URL of the shared Apps Script web app
     SHEET: 'Requests',                   // tab name; the script creates it and its columns on first save
     TOKEN: ''                            // must match TOKEN in Code.gs if you set one there
   },
@@ -269,6 +269,8 @@ const toast = (msg, bad) => { const t = $('#toast'); t.innerHTML = `<div class="
   const cur = g('cur').toUpperCase(); if (['INR', 'USD'].includes(cur)) CONFIG.currency = cur;
   if (['print', 'agency', 'repairs'].includes(g('niche'))) CONFIG.niche = g('niche');
   if (/^\d{8,15}$/.test(g('wa'))) CONFIG.supportWhatsApp = g('wa');
+  // Prospect links stay local so prospects never see each other's data. Add &live=1 to sync to Google Sheets.
+  if (q.get('live') === '1' && CONFIG.SHEETS.APPS_SCRIPT_URL) CONFIG.dataSource = 'sheets';
 }
 
 /* ---------- settings override (saved per browser) ---------- */
